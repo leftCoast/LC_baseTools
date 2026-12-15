@@ -49,14 +49,14 @@ class colorObj {
 public:
             colorObj(RGBpack* buff);
             colorObj(byte inRed, byte inGreen, byte inBlue);
-            //colorObj(colorObj* inColor);   This was wanted, but the compiler mixes it up with color16.
-            colorObj(word color16);
+            colorObj(colorObj* inColor);   //This was wanted, but the compiler mixes it up with color16.
+            colorObj(uint16_t color16);
             colorObj(void);
   virtual   ~colorObj(void);
 
   virtual   void     setColor(RGBpack* buff);
   virtual   void     setColor(byte inRed, byte inGreen, byte inBlue);
-  virtual   void     setColor(word color16);
+  virtual   void     setColor(uint16_t color16);
   virtual   void     setColor(colorObj* inColor);
             word     getColor16(void);       // Why doesn't this one get confused? Who knows?
             byte     getGreyscale(void);
@@ -73,9 +73,9 @@ public:
 #endif
 
    protected :
-            byte red;
-            byte green;
-            byte blue;
+            byte R;
+            byte G;
+            byte B;
 };
 
 extern colorObj red;
