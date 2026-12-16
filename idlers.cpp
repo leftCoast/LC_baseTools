@@ -11,9 +11,9 @@ bool idling = false;
 
 // Our call that goes into loop(); to run the idlers.
 void idle(void) {
-  idling = true;
-  theIdlers.idle();
-  idling = false;
+   idling = true;
+   theIdlers.idle();
+   idling = false;
 }
 
 
@@ -21,19 +21,13 @@ void idle(void) {
 // you wait. Just drops out if called in idle time.
 void sleep(float ms) {  theIdlers.sleep(ms); }
 
-//  timeObj sleepTimer(ms);
-//  if (!idling) {
-//    while(!sleepTimer.ding()) idle();
-//  }
-//}
-
 
 // *******************************
 // idler, base object to give things the ability to run behind the scenes.
 // *******************************
 
 idler::idler(void) {
-  hookedIn = false;
+   hookedIn = false;
 }
 
 
@@ -52,10 +46,11 @@ idler::~idler(void) { theIdlers.unlinkObj(this); }
 //
 // Now, if you make an object that will NEVER be defined as a global? Then maybe.
 void idler::hookup(void) {
-  if (!hookedIn) {
-    theIdlers.addToTop(this);
-    hookedIn = true;
-  }
+   
+   if (!hookedIn) {
+      theIdlers.addToTop(this);
+      hookedIn = true;
+   }
 }
 
 
@@ -79,20 +74,21 @@ idlers::~idlers(void) { }
 // Run down the list and call the idle() method on each one.
 void idlers::idle(void) {
 
-  idler* trace;
+   idler* trace;
 
-  trace = (idler*) theList;
-  while(trace!=NULL) {
-    trace->idle();
-    trace = (idler*)trace->getNext();
-  }
+   trace = (idler*) theList;
+   while(trace!=NULL) {
+      trace->idle();
+      trace = (idler*)trace->getNext();
+   }
 }
 
 
+// like delay() but BETTER!
 void idlers::sleep(float ms) {
 
-  timeObj sleepTimer(ms);
-  if (!idling) {
-    while(!sleepTimer.ding()) idle();
-  }
+   timeObj sleepTimer(ms);
+   if (!idling) {
+      while(!sleepTimer.ding()) idle();
+   }
 } 
