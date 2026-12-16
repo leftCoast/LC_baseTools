@@ -3,10 +3,10 @@
 
 autoPOT::autoPOT(int inPin) {
 
-   callback   = NULL;                            // Bacause it ain't
-   pinNum     = inPin;                           // Because they said.
-   value      = -1;                              // Because it can't.
-   window     = 0;                               // Because not now.
+   callback   = NULL;   // Bacause it ain't
+   pinNum     = inPin;  // Because they said.
+   value      = -1;     // Because it can't.
+   window     = 0;      // Because not now.
 }
 
 
@@ -17,8 +17,8 @@ autoPOT::~autoPOT(void) {  }
 // User tells us what to call when we see a change.
 void autoPOT::setCallback(void(*funct)(int)) {
 
-  callback = funct;
-  hookup();
+   callback = funct;
+   hookup();
 }
 
 
@@ -32,11 +32,11 @@ void autoPOT::idle(void) {
 
   int newVal;
 
-  if (callback) {                                // If we have a callback ready?
-    newVal = analogRead(pinNum);                 // Read the analog port.
-    if (newVal>value+window||newVal<value-window) {   // If it falls outside our window.
-      value = newVal;                            // Save off the new value.
-      callback(value);                           // Call our callback with the value.
-    }
-  }
+   if (callback) {                                    // If we have a callback ready?
+      newVal = analogRead(pinNum);                    // Read the analog port.
+      if (newVal>value+window||newVal<value-window) { // If it falls outside our window.
+         value = newVal;                              // Save off the new value.
+         callback(value);                             // Call our callback with the value.
+      }
+   }
 } 

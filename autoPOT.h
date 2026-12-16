@@ -26,18 +26,18 @@
 //**************************************************************************************
 
 
-class autoPOT : public idler {
+class autoPOT :   public idler {
 
    public:
             autoPOT(int inPin);
-   virtual   ~autoPOT(void);
+   virtual  ~autoPOT(void);
 
             void  setCallback(void(*funct)(int));
-             void   setWindow(int plusMinus);
-   virtual   void  idle(void);
+            void  setWindow(int plusMinus);
+   virtual  void  idle(void);
 
-  protected:
-            void   (*callback)(int);
+   protected:
+            void  (*callback)(int);
             int   pinNum;
             int   value;
             int   window;
