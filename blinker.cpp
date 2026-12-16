@@ -3,11 +3,11 @@
 #include <blinker.h>
 
 blinker::blinker(int inPin,float inOnMs, float inPeriodMs,boolean inInverse)
-    : squareWave(inPeriodMs,inOnMs) {
+   : squareWave(inPeriodMs,inOnMs) {
 
-  init = false;
-  pin = inPin;
-  inverse = inInverse;
+   init = false;
+   pin = inPin;
+   inverse = inInverse;
 }
 
 
@@ -30,16 +30,16 @@ void  blinker::pulseOff(void) {
 }
 
 
-// This is your on/off switch. Call with a boolean true=on false=off.
-// The object is created in the "off" mode.
+// This is your on/off switch. Call with a boolean true=on false=off. The object is
+// created in the "off" mode.
 void blinker::setOnOff(bool onOff) {
 
-   if (!init) {                                  // Not initialized?
-      pinMode(pin, OUTPUT);                      // Now you are!
-      init = true;                               // Note it.
-   }
-   if(onOff!=running()) {                        // Ignore if no change.
-      squareWave::setOnOff(onOff);               // Pass on the command.
+   if (!init) {                     // Not initialized?
+      pinMode(pin, OUTPUT);         // Now you are!
+      init = true;                  // Note it.
+   }                                //
+   if(onOff!=running()) {           // Ignore if no change.
+      squareWave::setOnOff(onOff);  // Pass on the command.
    }
 }
 
