@@ -41,15 +41,15 @@
 //
 // Now its just.
 //
-// if (resizeBuff(newSize,&buffPtr)) {                     // Notice?
-//  do stuff.                                             // Address of the pointer there.
-// }                                                       // Eww! So tricky!
+// if (resizeBuff(newSize,&buffPtr)) { // Notice?
+//  do stuff.                          // Address of the pointer there.
+// }                                   // Eww! So tricky!
 //
 //
 // NOTE : Why a pointer to uint8_t?
 // Originally this was setup at char* because it started with c strings. Then It started
 // being used for binary data blocks. Then binary data blocks crossing over serial to
-// other processors. Word size stuff bit me in the. Foot. uint8_t forced buffer sizes to
+// other processors. Word size stuff bit me in the... Foot! uint8_t forced buffer sizes to
 // match up.
 //****************************************************************************************
 
@@ -99,7 +99,7 @@ extern bool resizeBuff(int numBytes,void** buff);
 //  unsigned long   remaingBytes;
 //
 //  dest.seek(dest.size());                                // Point at end of the dest file.
-//  filePos = src.position();                              // Lets save the file pos for miss user.
+//  filePos = src.position();                              // Lets save the source file pos for miss user.
 //  src.seek(0);                                           // Point at first byte of the src file.
 //  remaingBytes = src.size();                             // Get the remaining bytes to copy.
 //  for (int i=0;i<cpyBuff.numPasses;i++) {                // For every pass through.
@@ -108,7 +108,7 @@ extern bool resizeBuff(int numBytes,void** buff);
 //      dest.write((char*)(cpyBuff.theBuff),numBytes);     // Write out the buffer.
 //      remaingBytes = remaingBytes - numBytes;            // Recalculate the remaining bytes.
 //  }                                                      //
-//  src.seek(filePos);                                     // Put it back like we found it.
+//  src.seek(filePos);                                     // Put the source file back like we found it.
 // }
 //
 //****************************************************************************************
@@ -118,12 +118,12 @@ extern bool resizeBuff(int numBytes,void** buff);
 
 class maxBuff {
 
-    public:
+   public:
             maxBuff(unsigned long numBytes,unsigned long  minBytes=BYTE_CUTOFF);
-    virtual ~maxBuff(void);
+   virtual  ~maxBuff(void);
 
-            void*            theBuff;
-            unsigned long   numBuffBytes;
+            void*          theBuff;
+            unsigned long  numBuffBytes;
             int            numPasses;
     };
 
