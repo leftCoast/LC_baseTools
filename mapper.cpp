@@ -1,6 +1,7 @@
 #include "mapper.h"
 
 
+
 // Basically lets have a blank mapper. We can fill it in later.
 mapper::mapper(void) { setValues(0,1,0,1); }
 
@@ -21,6 +22,7 @@ void mapper::setValues(double x1,double x2,double y1,double y2) {
    slope = (y1-y2)/(x1-x2);   // Do the slope calculation.
    intercept = y1 - slope*x1; // And work out our y intercept.
 }
+
 
 // These next four are pretty much self evident. Return copies of the values we save.
 double mapper::getSlope(void) { return slope; }
