@@ -4,6 +4,7 @@
 #include <idlers.h>
 #include <timeObj.h>
 
+
 //****************************************************************************************
 // Mechanical button de-bouncer.
 // This can be used in one of three ways.
@@ -20,25 +21,26 @@
 // But then, you're a pro. So I shouldn't have to tell you that.
 //****************************************************************************************
 
+
 class mechButton :  public idler {
 
-  public:
+   public:
             mechButton(byte inPinNum);
-    virtual ~mechButton(void);
+   virtual  ~mechButton(void);
 
-            bool    getState(void);                      // Read current state.
-            bool    trueFalse(void);                     // Read current state. (Old, change this.)
-            void    setCallback(void(*funct)(void));     // Or use a callback for changed state.
-    virtual void    takeAction(void);                    // Something for the Pros to inherit.
-    virtual void    idle();
+            bool    getState(void);                   // Read current state.
+            bool    trueFalse(void);                  // Read current state. (Old, change this.)
+            void    setCallback(void(*funct)(void));  // Or use a callback for changed state.
+   virtual  void    takeAction(void);                 // Something for the Pros to inherit.
+   virtual  void    idle();
 
-    protected:
-                timeObj mTimer;
-                bool    beenInitialized;
-                void    (*callback)(void);
-                byte    pinNum;
-                byte    checkNum;
-                byte    setAs;
+   protected:
+            timeObj  mTimer;
+            bool     beenInitialized;
+            void     (*callback)(void);
+            byte     pinNum;
+            byte     checkNum;
+            byte     setAs;
 };
 
 #endif
