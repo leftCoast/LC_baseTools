@@ -40,7 +40,7 @@
 //****************************************************************************************
 
 
-class mapPoint :   public linkListObj {
+class mapPoint :  public linkListObj {
 
    public :
             mapPoint(double inX, double inY);
@@ -75,17 +75,16 @@ class multiMap :  public linkList {
             multiMap(void);
    virtual  ~multiMap(void);
 
-            void        addPoint(double x, double y);
-            void        clearMap(void);
-            double      map(double inVal);
-            double      Map(double inVal);
-            double      integrate(double x1,double x2);
+            void     addPoint(double x, double y);
+            void     clearMap(void);
+            double   map(double inVal);
+            double   Map(double inVal);
+            double   integrate(double x1,double x2);
 
    private:
             mapPoint*   getFirst();
             bool        setUp(void);
-
-            bool  mReady;
+            bool        mReady;
 };
 
 
