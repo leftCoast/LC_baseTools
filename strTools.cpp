@@ -21,6 +21,7 @@ void upCase(char* inStr) {
    }
 }
 
+
 // Pass in a string and this makes all the letters lowercase.
 void lwrCase(char* inStr) {
 
@@ -34,7 +35,8 @@ void lwrCase(char* inStr) {
 }
 
 
-//*****************************************************************************************
+
+//****************************************************************************************
 // delChar(char* strPtr):
 //
 // Pass in a pointer into a c string. This will delete this char and then patch the hole
@@ -54,16 +56,16 @@ void delChar(char* strPtr) {
    char* tracePtr;
 
    if (strPtr) {
-      if (strlen(strPtr)) {                      // If we can find a '\0' after this point.
-        tracePtr = strPtr+1;
-        while(*tracePtr) {
-        *strPtr = *tracePtr;
-        strPtr = strPtr+1;
-           tracePtr = tracePtr+1;
-        }
-        *strPtr = *tracePtr;
-     }
-  }
+      if (strlen(strPtr)) {            // If we can find a '\0' after this point.
+         tracePtr = strPtr+1;
+         while(*tracePtr) {
+            *strPtr = *tracePtr;
+            strPtr = strPtr+1;
+            tracePtr = tracePtr+1;
+         }
+         *strPtr = *tracePtr;
+      }
+   }
 }
 
 
@@ -83,8 +85,8 @@ void delChar(char* aStr,int inIndex) {
 // For reallocating strings.
 // Good for passing string data from one function to another. Lets you have an easy way to
 // "land" the data. Typically this is used for setting the size of a global buffer to fit
-// the current data. No more max sized buffers clogging up the heap.    each time you write a
-// string to it it auto resizes to just fit that string.
+// the current data. No more max sized buffers clogging up the heap. Each time you write a
+// string to it, it auto resizes to just fit that string.
 //****************************************************************************************
 
 
@@ -115,7 +117,7 @@ void freeStr(char** resultStr) { resizeBuff(0,resultStr); }
 
 
 //****************************************************************************************
-//  tempStr
+// tempStr
 // Very good for grabbing data that may change and holding a copy it so you can do your
 // stuff without worry. Auto deallocated when it goes out of scope.
 //
@@ -136,6 +138,7 @@ tempStr::tempStr(const char* inStr) {
 
 tempStr::~tempStr(void) { freeStr(&theStr); }
 
+
 void tempStr::setStr(const char* inStr) { heapStr(&theStr,inStr); }
 
 
@@ -146,5 +149,6 @@ int tempStr::numChars(void) {
    }
    return 0;
 }
+
 
 const char* tempStr::getStr(void) { return (const char*)theStr; } 

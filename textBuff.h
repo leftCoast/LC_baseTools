@@ -14,28 +14,23 @@
  being streamed in. Now that's pretty handy!
 ****************************************************************************************/
 
-// Add a char.
-// Read out the next char. (removes it)
-// Add a c string. (With or without the nul terminator.)
-// strlen() for the next string to read. Not counting the '\0'.
-// Read out a c string. (removes it)
 
 class textBuff : public ringIndex {
 
    public:
-      textBuff(int inNumBytes,bool inOverwrite=false);
-      ~textBuff(void);
+            textBuff(int inNumBytes,bool inOverwrite=false);
+   virtual  ~textBuff(void);
 
-   virtual   bool  addChar(char inChar);
-   virtual   char  readChar(void);
-             bool  addStr(const char* inCStr,bool andNULL=true);
-             int   rStrlen(void);
-             char*   readStr(void);
+   virtual  bool  addChar(char inChar);                           // Add a char.                
+   virtual  char  readChar(void);                                 // Read out the next char. (removes it)
+            bool  addStr(const char* inCStr,bool andNULL=true);   // Add a c string. (With or without the nul terminator.)
+            int   rStrlen(void);                                  // strlen() for the next string to read. Not counting the '\0'.
+            char* readStr(void);                                  // Read out a c string. (removes it)
 
    private:
-      char*   buff;
-      char*   returnStr;
-      bool   overwrite;
+            char*   buff;
+            char*   returnStr;
+            bool   overwrite;
 };
 
 #endif 
