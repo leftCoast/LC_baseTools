@@ -53,10 +53,7 @@ int ringIndex::peek(void) {
 
 
 // How many items do we have?
-int ringIndex::size(void) {
-
-   return itemCount();
-}
+int ringIndex::size(void) { return itemCount(); }
 
 
 // Are we empty?
@@ -80,7 +77,7 @@ int ringIndex::itemCount(void) {
    if (empty()) return 0;
    if (full()) return maxItems();
    if (head>tail) return head - tail;
-    return numItems - tail + head;
+   return numItems - tail + head;
 }
 
 

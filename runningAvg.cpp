@@ -34,24 +34,24 @@ float runningAvg::addData(float inData) {
    if (usingLower && inData<lowerLimit) return mResult; // Limit fail, bail.
    if (usingUpper && inData>upperLimit) return mResult; // Limit fail, bail.
 
-   latestValue = inData;                         // Limits passed, this is our latest value.
-   if (numValues<maxData) {                      // Early stages while still filling.
-      theValues[index++] = inData;               // Never been full so index must be ok.
-      oldestValue = theValues[0];                // In this case, oldest is the first of the array.
-      numValues++;                               //
-   } else {                                      // Else the array is full.
-      if (index>=maxData) {                      // Meaning its pointing past the array.
-         index = 0;                              // Cycle around.
-      }                                          //
-      theValues[index++] = inData;               // And stuff the value in.
-      if (index==maxData) {                      // If it's NOW pointing past the array.
-         oldestValue = theValues[0];             // Then oldest is the first of the array.
-      } else {                                   // Else.
-         oldestValue = theValues[index];         // Oldest value is the next to be crunched.
-      }                                          //
-   }                                             //
-   sum = 0;                                      // Clear sum.
-   for (int i=0;i<numValues;i++) {               // We loop up to numValues but not including numValues.
+   latestValue = inData;                     // Limits passed, this is our latest value.
+   if (numValues<maxData) {                  // Early stages while still filling.
+      theValues[index++] = inData;           // Never been full so index must be ok.
+      oldestValue = theValues[0];            // In this case, oldest is the first of the array.
+      numValues++;                           //
+   } else {                                  // Else the array is full.
+      if (index>=maxData) {                  // Meaning its pointing past the array.
+         index = 0;                          // Cycle around.
+      }                                      //
+      theValues[index++] = inData;           // And stuff the value in.
+      if (index==maxData) {                  // If it's NOW pointing past the array.
+         oldestValue = theValues[0];         // Then oldest is the first of the array.
+      } else {                               // Else.
+         oldestValue = theValues[index];     // Oldest value is the next to be crunched.
+      }                                      //
+   }                                         //
+   sum = 0;                                  // Clear sum.
+   for (int i=0;i<numValues;i++) {           // We loop up to numValues but not including numValues.
       sum = sum + theValues[i];
    }
    mResult = sum/numValues;
@@ -66,28 +66,28 @@ float runningAvg::getAvg(void) { return mResult; }
 // Run through the data values and return the largest one.
 float runningAvg::getMax(void) {
 
-  float max = theValues[0];
+   float max = theValues[0];
 
-  for (int i=1;i<numValues;i++) {
-    if (theValues[i]>max) {
-      max = theValues[i];
+   for (int i=1;i<numValues;i++) {
+      if (theValues[i]>max) {
+         max = theValues[i];
       }
-    }
-  return max;
+   }
+   return max;
 }
 
 
 // Run through the data values and return the smallest one.
 float runningAvg::getMin(void) {
 
-  float min = theValues[0];
+   float min = theValues[0];
 
-  for (int i=1;i<numValues;i++) {
-    if (theValues[i]<min) {
-      min = theValues[i];
-    }
-  }
-  return min;
+   for (int i=1;i<numValues;i++) {
+      if (theValues[i]<min) {
+         min = theValues[i];
+      }
+   }
+   return min;
 }
 
 
@@ -104,14 +104,14 @@ float runningAvg::getEndpointDelta(void) { return(latestValue - oldestValue); }
 // Runs through the data, calculates and returns the standard deviation.
 float runningAvg::getStdDev(void) {
 
-  float sum;
+   float sum;
 
-  sum = 0;
-  for (int i=0;i<numValues;i++) {
-    sum = sum + pow(theValues[i]-mResult,2);
-  }
-  sum = sum/numValues;
-  return sqrt(sum);
+   sum = 0;
+   for (int i=0;i<numValues;i++) {
+      sum = sum + pow(theValues[i]-mResult,2);
+   }
+   sum = sum/numValues;
+   return sqrt(sum);
 }
 
 
@@ -123,10 +123,10 @@ int runningAvg::getNumValues(void) { return numValues; }
 // can't find the data item.
 float runningAvg::getDataItem(int index) {
 
-  if (index>=0 && index < numValues) {
-    return theValues[index];
-  }
-  return 0;
+   if (index>=0 && index < numValues) {
+      return theValues[index];
+   }
+   return 0;
 }
 
 
